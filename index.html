@@ -275,6 +275,70 @@ footer{justify-content:center;padding:16px var(--pad);font-size:13px;text-align:
  .final .contact-links .dossier-row{padding:9px 0}
 }
 @media(prefers-reduced-motion:reduce){.messengers button{transition:none}}
+
+/* Interactive modals, clickable cards, dossier rows & toast */
+.case .big[data-modal]{cursor:pointer;transition:transform .2s,text-shadow .2s}
+.case .big[data-modal]:hover{transform:scale(1.02);text-shadow:0 0 36px #f2b84b66}
+.inline-link{display:inline-block;background:none;border:0;padding:0;margin-left:8px;color:#fff;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;transition:color .2s}
+.inline-link:hover{color:var(--amber)}
+.words .word{position:relative;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.words .word::after{content:"↗";position:absolute;top:24px;right:24px;font:600 20px/1 Onest,sans-serif;color:var(--amber);opacity:.55;transition:opacity .2s,transform .2s}
+.words .word:hover,.words .word:focus-visible{transform:translateY(-4px);border-top-color:var(--amber);background:#1b2652;box-shadow:0 12px 30px #00000040,0 0 0 1px #f2b84b44}
+.words .word:hover::after,.words .word:focus-visible::after{opacity:1;transform:translate(2px,-2px)}
+.contact-links button.dossier-row{width:100%;background:none;border:0;border-bottom:1px solid #ffffff24;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:color .2s,border-color .2s}
+.contact-links button.dossier-row:hover,.contact-links button.dossier-row:focus-visible{color:var(--amber);border-bottom-color:#f2b84b66}
+.contact-links button.dossier-row span{transition:transform .2s}
+.contact-links button.dossier-row:hover span{transform:scale(1.2) rotate(12deg)}
+.man img,.photo img{cursor:pointer}
+
+.modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(8,12,28,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal-backdrop[hidden]{display:none}
+.modal-card{max-width:min(560px,100%);width:100%;border:1px solid #f2b84b66;border-radius:24px;background:radial-gradient(ellipse 80% 60% at 85% 15%,#2c47a855,transparent 70%),var(--night2);color:#fff;box-shadow:0 28px 80px #00000099;animation:modal-pop .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes modal-pop{from{transform:translateY(10px) scale(.98)}to{transform:none}}
+.modal-box{position:relative;padding:30px 28px 28px;max-height:86svh;overflow-y:auto}
+.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff26;background:#0e153099;color:#fff;font:400 24px/1 Onest,sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.modal-close:hover{background:var(--amber);color:var(--night);border-color:var(--amber)}
+.modal-eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;padding-right:42px}
+.modal-title{font-family:Unbounded,Onest,sans-serif;font-weight:700;font-size:clamp(20px,3vw,28px);line-height:1.15;text-transform:uppercase;padding-right:40px}
+.modal-title span{color:var(--amber)}
+.modal-lead{margin-top:14px;font-size:16px;line-height:1.55;color:#d5daee}
+.modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.modal-stat{background:#0e1530aa;border:1px solid #ffffff16;border-radius:16px;padding:14px 16px}
+.modal-stat b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(22px,3vw,28px);color:var(--amber);line-height:1.1}
+.modal-stat small{display:block;margin-top:5px;font-size:13px;color:#aab2d0;line-height:1.35}
+.modal-bars{display:grid;gap:12px;margin-top:18px}
+.modal-bar-top{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px;color:#d5daee}
+.modal-bar-top span:last-child{color:var(--amber)}
+.modal-bar-track{height:8px;border-radius:99px;background:#0e1530;overflow:hidden;border:1px solid #ffffff14}
+.modal-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),#ffd081)}
+.modal-list{list-style:none;display:grid;gap:10px;margin-top:16px}
+.modal-list li{background:#0e1530aa;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;color:#d5daee}
+.modal-list li strong{color:#fff}
+.censor{display:inline-block;background:#060914;color:transparent;border-radius:6px;padding:1px 7px;cursor:pointer;user-select:none;border:1px dashed #f2b84b66;transition:background .2s,color .2s}
+.censor:hover{border-color:var(--amber)}
+.censor.revealed{background:#f2b84b22;color:var(--amber);border-style:solid}
+.modal-stamp{display:inline-block;margin-top:16px;padding:6px 14px;border:2px solid var(--coral);color:var(--coral);border-radius:8px;font-family:Unbounded,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
+.modal-stamp.gold{border-color:var(--amber);color:var(--amber)}
+.modal-quote{margin-top:16px;font:400 clamp(24px,3vw,32px)/1.25 Gogol,cursive;color:var(--amber);transform:rotate(-2deg);transform-origin:left center}
+.modal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.modal-btn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:var(--night);border:0;border-radius:99px;padding:13px 22px;font:700 15px/1.2 Onest,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
+.modal-btn:hover{background:#ffd081;transform:translateY(-1px)}
+.modal-btn.ghost{background:none;color:var(--amber);border:1px solid #f2b84b88}
+.modal-btn.ghost:hover{background:var(--amber);color:var(--night)}
+.modal-status{font-size:14px;color:#aab2d0;line-height:1.4}
+.modal-medal{display:flex;align-items:center;gap:16px;margin-top:16px;background:#0e1530aa;border:1px solid #f2b84b33;border-radius:16px;padding:14px 16px}
+.modal-medal svg{flex:none;width:54px;height:54px}
+
+#b-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:999;max-width:min(460px,calc(100vw - 32px));padding:13px 20px;border-radius:16px;background:var(--night2);border:1px solid var(--amber);color:#fff;font-size:15px;line-height:1.4;box-shadow:0 16px 40px #00000088;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+#b-toast.show{opacity:1;transform:translate(-50%,0)}
+#b-toast b{color:var(--amber);font-weight:700}
+
+@media(max-width:520px){
+ .modal-box{padding:24px 18px 22px}
+ .modal-grid{grid-template-columns:1fr}
+ .words .word::after{top:18px;right:16px;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.case .big[data-modal],.words .word,.modal-btn,#b-toast{transition:none}.modal-card{animation:none}}
 </style>
 </head>
 <body>
@@ -286,7 +350,7 @@ footer{justify-content:center;padding:16px var(--pad);font-size:13px;text-align:
   <h1>Бухич <span>на опережение</span></h1>
   <p>Баня и Военная Тайна — моя территория. Создаю системы обмена секретов у Буржуинов, способные расти вместе с градусом. От одной кружки до масштаба банного комплекса.</p>
  </div>
- <div class="man"><img src="images/hero-plohish.webp" alt="Антон Плохиш с бочкой и корзинкой печенья" width="1122" height="1402" loading="eager" decoding="sync" fetchpriority="high"></div>
+ <div class="man"><img src="images/hero-plohish.webp" alt="Антон Плохиш с бочкой и корзинкой печенья" width="1122" height="1402" loading="eager" decoding="sync" fetchpriority="high" data-toast="plohish"></div>
 </div>
 <div class="tape" aria-hidden="true"><div class="tape-track" style="--tape-duration: 64.07684659090908s;"><div class="tape-group"><b>Бочка варенья ★ Корзина печенья ★ Медаль от Буржуинов ★ Кибальчиш в будёновке ★ Б-Класс ★</b><b>Бочка варенья ★ Корзина печенья ★ Медаль от Буржуинов ★ Кибальчиш в будёновке ★ Б-Класс ★</b><b>Бочка варенья ★ Корзина печенья ★ Медаль от Буржуинов ★ Кибальчиш в будёновке ★ Б-Класс ★</b></div><div class="tape-group"><b>Бочка варенья ★ Корзина печенья ★ Медаль от Буржуинов ★ Кибальчиш в будёновке ★ Б-Класс ★</b><b>Бочка варенья ★ Корзина печенья ★ Медаль от Буржуинов ★ Кибальчиш в будёновке ★ Б-Класс ★</b><b>Бочка варенья ★ Корзина печенья ★ Медаль от Буржуинов ★ Кибальчиш в будёновке ★ Б-Класс ★</b></div></div></div>
 
@@ -297,19 +361,19 @@ footer{justify-content:center;padding:16px var(--pad);font-size:13px;text-align:
 
 <section class="s case">
  <h2>Военная тайна за</h2>
- <span class="big">1 КЕГ</span>
+ <span class="big" role="button" tabindex="0" data-modal="case" aria-label="Открыть кейс в архиве Буржуинов">1 КЕГ</span>
  <p>Не фантастика. Не сказка Гайдара. Реальный результат переговоров в парилке, о котором потом с гордостью рассказали сами Буржуины.</p>
- <small>В комплект сделки также вошли корзина печенья и наградная медаль на лацкан пиджака. Встреча гостей — прямо на зимнем крыльце в белых тапках.</small>
+ <small>В комплект сделки также вошли корзина печенья и наградная медаль на лацкан пиджака. Встреча гостей — прямо на зимнем крыльце в белых тапках. <button type="button" class="inline-link" data-modal="case">Кейс в архиве Буржуинов ↗</button></small>
 </section>
 
 <div class="split about">
  <div><h2>Сюжеты, которые работают!</h2><p>Костюмированные банные постановки — наш конёк. Пока Кибальчиш держит оборону в будёновке, Совет Буржуинов в рогатых шапках уже дымит сигарой и проверяет градус.</p><p>Пробуем новые образы, пока другие просто сидят за столом. Оставляем лучшие тосты и масштабируем веселье.</p><div class="handnote">Буржуинский привет!</div></div>
- <div class="photo"><img src="images/about-burzhuins.webp" alt="Главные Буржуины с сигарой и топориком" width="1122" height="1402" loading="eager" decoding="async" fetchpriority="auto"></div>
+ <div class="photo"><img src="images/about-burzhuins.webp" alt="Главные Буржуины с сигарой и топориком" width="1122" height="1402" loading="eager" decoding="async" fetchpriority="auto" data-toast="burzhuins"></div>
 </div>
 
 <section class="s expertise">
  <h2>Как мы отдыхаем <button type="button" class="accent power-trigger" aria-controls="power-note" aria-expanded="false">мощно!<span class="bolt" aria-hidden="true">⚡</span></button></h2><div class="power-note" id="power-note" hidden="" role="status">100% пар. Режим «просто посидеть по чуть-чуть» отключён.</div>
- <ul class="words"><li class="word">Плохиш!<small>Чёрный пиджак на голое тело, медаль на груди и мгновенная монетизация Военной Тайны в чешское пиво.</small></li><li class="word">Кибальчиш!<small>Белая будёновка с красной звездой, суровый взгляд и железная выдержка под конвоем двух Буржуинов.</small></li><li class="word">Буржуины!<small>Рогатые банные шапки, сигара в зубах, мини-топорик и безлимитный бюджет на бочку варенья.</small></li><li class="word">Парилка!<small>От первого захода с веником до торжественного выхода на зимнее крыльцо в красных плавках и тапках.</small></li><li class="word">Реквизит!<small>Пятилитровая Pražačka, плетёная корзина печенья, Хамовники и награждение отличившихся прямо за столом.</small></li></ul>
+ <ul class="words"><li class="word" role="button" tabindex="0" data-modal="card-plohish">Плохиш!<small>Чёрный пиджак на голое тело, медаль на груди и мгновенная монетизация Военной Тайны в чешское пиво.</small></li><li class="word" role="button" tabindex="0" data-modal="card-kibalchish">Кибальчиш!<small>Белая будёновка с красной звездой, суровый взгляд и железная выдержка под конвоем двух Буржуинов.</small></li><li class="word" role="button" tabindex="0" data-modal="card-burzhuins">Буржуины!<small>Рогатые банные шапки, сигара в зубах, мини-топорик и безлимитный бюджет на бочку варенья.</small></li><li class="word" role="button" tabindex="0" data-modal="card-parilka">Парилка!<small>От первого захода с веником до торжественного выхода на зимнее крыльцо в красных плавках и тапках.</small></li><li class="word" role="button" tabindex="0" data-modal="card-rekvizit">Реквизит!<small>Пятилитровая Pražačka, плетёная корзина печенья, Хамовники и награждение отличившихся прямо за столом.</small></li></ul>
 </section>
 
 <section class="manifesto"><h2>Не догонять бар.<br><span class="accent">Опережать его.</span></h2></section>
@@ -319,18 +383,28 @@ footer{justify-content:center;padding:16px var(--pad);font-size:13px;text-align:
   <p>Никаких заявок, брифов и коммерческих предложений. Просто документальная хроника одного великого вечера, который вошёл в историю.</p>
   <div class="agency-intro"><span>Антон Плохиш, Кибальчиш и Совет Буржуинов</span></div>
   <div class="messengers">
-   <button type="button" aria-pressed="false">Pražačka · 5L <span aria-hidden="true">✦</span></button>
-   <button type="button" aria-pressed="false">Корзина печенья <span aria-hidden="true">✦</span></button>
+   <button type="button" aria-pressed="false" data-modal="prazacka">Pražačka · 5L <span aria-hidden="true">✦</span></button>
+   <button type="button" aria-pressed="false" data-modal="cookies">Корзина печенья <span aria-hidden="true">✦</span></button>
   </div>
   <div class="contact-links">
-   <div class="dossier-row"><small>Локация</small><strong>Баня «У Буржуинов»</strong><span aria-hidden="true">★</span></div>
-   <div class="dossier-row"><small>Статус тайны</small><strong>Успешно сдана</strong><span aria-hidden="true">★</span></div>
+   <button type="button" class="dossier-row" data-modal="location"><small>Локация</small><strong>Баня «У Буржуинов»</strong><span aria-hidden="true">★</span></button>
+   <button type="button" class="dossier-row" data-modal="secret"><small>Статус тайны</small><strong>Успешно сдана</strong><span aria-hidden="true">★</span></button>
   </div>
  </div>
- <div class="photo"><img src="images/final-squad.webp" alt="Антон Плохиш, Кибальчиш и Главные Буржуины" width="1122" height="1402" loading="eager" decoding="async" fetchpriority="auto"></div>
+ <div class="photo"><img src="images/final-squad.webp" alt="Антон Плохиш, Кибальчиш и Главные Буржуины" width="1122" height="1402" loading="eager" decoding="async" fetchpriority="auto" data-toast="squad"></div>
 </div>
 </main>
 <footer><span>© <script>document.write(new Date().getFullYear())</script>, секретный клуб «Б-Класс» · Все Буржуины довольны</span></footer>
+
+<div id="b-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="b-modal-title" hidden>
+ <div class="modal-card">
+  <div class="modal-box">
+   <button type="button" class="modal-close" aria-label="Закрыть окно">×</button>
+   <div id="b-modal-body"></div>
+  </div>
+ </div>
+</div>
+<div id="b-toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{const trigger=document.querySelector('.secret-trigger'),note=document.getElementById('secret-note');if(!trigger||!note)return;trigger.addEventListener('click',()=>{note.hidden=!note.hidden;trigger.setAttribute('aria-expanded',String(!note.hidden));});})();
 
@@ -357,11 +431,226 @@ console.info('Б-Класс: если вы открыли консоль, боч
 })();
 (()=>{const b=document.querySelector('.conversation-trigger'),n=document.getElementById('conversation-note');if(!b||!n)return;b.addEventListener('click',()=>{n.hidden=!n.hidden;b.setAttribute('aria-expanded',String(!n.hidden));});})();
 
-document.querySelectorAll('.messengers button').forEach(button => {
- button.addEventListener('click', () => {
-  button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+(()=>{
+ const modal=document.getElementById('b-modal');
+ const body=document.getElementById('b-modal-body');
+ const closeBtn=modal?.querySelector('.modal-close');
+ const toast=document.getElementById('b-toast');
+ if(!modal||!body)return;
+
+ let mugs=1,medals=1,toastIdx=0,censorAll=false,toastTimer;
+ const toasts=[
+  '«Буржуинский привет всем присутствующим!»',
+  '«За Военную Тайну, которая сама нашла своего героя!»',
+  '«Чтобы пиджак сидел, тапки не скользили, а кег не пустел!»',
+  '«Короче, там заебись!»',
+  '«За тех, кто в будёновке — и за тех, кто с бочкой!»'
+ ];
+ const mugNotes=[
+  'Кег распечатан. Переговоры идут штатно.',
+  'Пошла вторая. Буржуины кивают с уважением.',
+  'Третья кружка! Кибальчиш уже улыбается.',
+  'Четвёртая — тайна сдана вместе с пин-кодом от бани.',
+  'Дно кега видно. Срочно звонить за вторым!'
+ ];
+ const charCards={
+  'card-plohish':{
+   eyebrow:'Личное дело № 01 · Переговорщик',
+   title:'Антон <span>Плохиш</span>',
+   lead:'Главный специалист по конвертации секретных сведений в чешское светлое и кондитерские изделия. Работает в пиджаке на голое тело — дресс-код проверен морозом.',
+   bars:[['Скорость сдачи тайны','100%'],['Сопротивляемость бочке Pražačka','12%'],['Пафос зимнего крыльца','110%']],
+   quote:'«Варенья нету, но 5 литров в самый раз!»'
+  },
+  'card-kibalchish':{
+   eyebrow:'Личное дело № 02 · Хранитель',
+   title:'Суровый <span>Кибальчиш</span>',
+   lead:'Непоколебимый боец в белой войлочной будёновке со звездой. Держал оборону до последнего, пока Плохиш уже открывал дверь Буржуинам.',
+   bars:[['Выдержка под конвоем','99%'],['Вес будёновки после парилки','84%'],['Готовность к тосту','100%']],
+   quote:'«Молчит, смотрит строго, но кружку не выпускает.»'
+  },
+  'card-burzhuins':{
+   eyebrow:'Личное дело № 03 · Инвесторы',
+   title:'Совет <span>Буржуинов</span>',
+   lead:'Два Главных Буржуина в рогатых войлочных шлемах. Вооружены кубинской сигарой, мини-топориком и безлимитным бюджетом на бочку варенья.',
+   bars:[['Дымность сигары','96%'],['Суровость взгляда с топориком','100%'],['Щедрость на медали','95%']],
+   quote:'«Буржуинский привет!»'
+  },
+  'card-parilka':{
+   eyebrow:'Личное дело № 04 · Полигон',
+   title:'Режим <span>Парилка!</span>',
+   lead:'Основная переговорная площадка. Температура 95 °C, кирпичная кладка, длинный стол с «Хамовниками» и обязательный выход босиком и в тапках на снег.',
+   bars:[['Градус в парной','95%'],['Громкость смеха на крыльце','100%'],['Шанс уйти трезвым','0%']],
+   quote:'«Короче, там заебись!»'
+  },
+  'card-rekvizit':{
+   eyebrow:'Личное дело № 05 · Арсенал',
+   title:'Боевой <span>Реквизит!</span>',
+   lead:'Без правильного реквизита сказка не складывается: 5-литровый кег Pražačka, плетёная корзинка с печеньем в целлофане, орденская медаль и рога.',
+   bars:[['Объём «варенья»','100%'],['Хруст печенья','88%'],['Аутентичность медали','100%']],
+   quote:'«Корзина с печеньем, банка с вареньем и медаль от Буржуинов!»'
+  }
+ };
+
+ function renderModal(key){
+  if(key==='case'||key==='prazacka'){
+   const isCase=key==='case';
+   body.innerHTML=`
+    <div class="modal-eyebrow">${isCase?'Архив Буржуинов · Кейс № 1':'Протокол сделки № 5-Л'}</div>
+    <h3 class="modal-title" id="b-modal-title">${isCase?'Военная тайна за <span>1 КЕГ</span>':'Бочка <span>Pražačka 5L</span>'}</h3>
+    <p class="modal-lead">${isCase
+     ?'Документально зафиксированный кейс мгновенного обмена секретной информации на 5 литров чешского лагера с полным награждением участника.'
+     :'Официальный эквивалент бочки варенья по курсу банного вечера. Утверждён Советом Буржуинов без единой правки.'}</p>
+    <div class="modal-grid">
+     <div class="modal-stat"><b>5 Л</b><small>чешского «варенья» Pražačka</small></div>
+     <div class="modal-stat"><b>1 шт.</b><small>корзина печенья с бантом</small></div>
+     <div class="modal-stat"><b>0 сек</b><small>время на уговоры Плохиша</small></div>
+     <div class="modal-stat"><b id="mug-count">${mugs}</b><small>кружек налито сейчас</small></div>
+    </div>
+    <div class="modal-stamp">Одобрено Буржуинами</div>
+    <div class="modal-actions">
+     <button type="button" class="modal-btn" id="pour-mug">Налить ещё кружку 🍺</button>
+     <span class="modal-status" id="mug-status">${mugNotes[Math.min(mugs-1,mugNotes.length-1)]}</span>
+    </div>`;
+   body.querySelector('#pour-mug').addEventListener('click',()=>{
+    mugs++;
+    body.querySelector('#mug-count').textContent=mugs;
+    body.querySelector('#mug-status').textContent=mugNotes[Math.min(mugs-1,mugNotes.length-1)];
+   });
+  }else if(key==='cookies'){
+   body.innerHTML=`
+    <div class="modal-eyebrow">Наградной лист · Инвентарь</div>
+    <h3 class="modal-title" id="b-modal-title">Корзина печенья <span>и медаль</span></h3>
+    <div class="modal-medal">
+     <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="20" y="4" width="24" height="16" rx="2" fill="#2c47a8" stroke="#f2b84b" stroke-width="2"/>
+      <rect x="20" y="10" width="24" height="4" fill="#e8735a"/>
+      <circle cx="32" cy="40" r="19" fill="#f2b84b" stroke="#ffd081" stroke-width="2"/>
+      <circle cx="32" cy="40" r="14" stroke="#0e1530" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <path d="M32 30l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#0e1530"/>
+     </svg>
+     <div>
+      <strong style="display:block;font-size:17px">Орден «За сдачу Военной Тайны»</strong>
+      <small style="color:#aab2d0">Вручён лично в руки на лацкан пиджака. Выдано медалей: <b id="medal-count" style="color:var(--amber)">${medals}</b></small>
+     </div>
+    </div>
+    <ul class="modal-list">
+     <li><strong>Плетёная корзинка:</strong> 100% наполнена печеньем в шуршащей плёнке.</li>
+     <li><strong>Сопровождение:</strong> торжественный выход с крыльца в красных плавках и тапках.</li>
+    </ul>
+    <div class="modal-quote" id="medal-quote">${medals>1?'Молодец, Плохиш! Награждён повторно!':'Молодец, Плохиш!'}</div>
+    <div class="modal-actions">
+     <button type="button" class="modal-btn" id="add-medal">Наградить Плохиша ещё раз 🏅</button>
+    </div>`;
+   body.querySelector('#add-medal').addEventListener('click',()=>{
+    medals++;
+    body.querySelector('#medal-count').textContent=medals;
+    body.querySelector('#medal-quote').textContent=`Молодец, Плохиш! Медалей уже ${medals}!`;
+   });
+  }else if(key==='location'){
+   body.innerHTML=`
+    <div class="modal-eyebrow">Секретный объект</div>
+    <h3 class="modal-title" id="b-modal-title">Баня <span>«У Буржуинов»</span></h3>
+    <ul class="modal-list">
+     <li><strong>Температура в парной:</strong> 95 °C (на крыльце — лёгкий минус и снег).</li>
+     <li><strong>Дресс-код:</strong> рогатые войлочные шапки, будёновка со звездой или чёрный пиджак на голое тело.</li>
+     <li><strong>Напитки на столе:</strong> 5L Pražačka, «Хамовники» и боевой настрой.</li>
+    </ul>
+    <div class="modal-quote" id="toast-text">${toasts[toastIdx]}</div>
+    <div class="modal-actions">
+     <button type="button" class="modal-btn" id="next-toast">Новый тост от Буржуинов 🥂</button>
+    </div>`;
+   body.querySelector('#next-toast').addEventListener('click',()=>{
+    toastIdx=(toastIdx+1)%toasts.length;
+    body.querySelector('#toast-text').textContent=toasts[toastIdx];
+   });
+  }else if(key==='secret'){
+   const cls=censorAll?'censor revealed':'censor';
+   body.innerHTML=`
+    <div class="modal-eyebrow">Гриф: Совершенно секретно</div>
+    <h3 class="modal-title" id="b-modal-title">Рассекреченная <span>стенограмма</span></h3>
+    <p class="modal-lead">Нажмите на чёрные плашки или кнопку ниже, чтобы снять гриф секретности с реальных реплик вечера:</p>
+    <ul class="modal-list">
+     <li><strong>Плохиш на крыльце:</strong> «<span class="${cls}">Короче, там заебись!</span>»</li>
+     <li><strong>Инспекция запасов:</strong> «<span class="${cls}">Варенья нету, но Pražačka 5 литров имеется</span>»</li>
+     <li><strong>Церемония вручения:</strong> «<span class="${cls}">И медаль от Буржуинов! Молодец, Плохиш!</span>»</li>
+     <li><strong>Главный Буржуин с сигарой:</strong> «<span class="${cls}">Буржуинский привет!</span>»</li>
+    </ul>
+    <div class="modal-actions">
+     <button type="button" class="modal-btn" id="toggle-censor">${censorAll?'Засекретить обратно 🔒':'Рассекретить всё 🔓'}</button>
+    </div>`;
+   body.querySelectorAll('.censor').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('revealed')));
+   body.querySelector('#toggle-censor').addEventListener('click',()=>{
+    censorAll=!censorAll;
+    body.querySelectorAll('.censor').forEach(el=>el.classList.toggle('revealed',censorAll));
+    body.querySelector('#toggle-censor').textContent=censorAll?'Засекретить обратно 🔒':'Рассекретить всё 🔓';
+   });
+  }else if(charCards[key]){
+   const c=charCards[key];
+   const bars=c.bars.map(([lbl,val])=>`
+    <div>
+     <div class="modal-bar-top"><span>${lbl}</span><span>${val}</span></div>
+     <div class="modal-bar-track"><div class="modal-bar-fill" style="width:${Math.min(parseInt(val,10)||100,100)}%"></div></div>
+    </div>`).join('');
+   body.innerHTML=`
+    <div class="modal-eyebrow">${c.eyebrow}</div>
+    <h3 class="modal-title" id="b-modal-title">${c.title}</h3>
+    <p class="modal-lead">${c.lead}</p>
+    <div class="modal-bars">${bars}</div>
+    <div class="modal-quote">${c.quote}</div>`;
+  }
+  modal.hidden=false;
+  document.body.style.overflow='hidden';
+ }
+
+ function closeModal(){
+  modal.hidden=true;
+  document.body.style.overflow='';
+ }
+
+ document.querySelectorAll('[data-modal]').forEach(el=>{
+  el.addEventListener('click',()=>{
+   if(el.matches('.messengers button'))el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));
+   renderModal(el.dataset.modal);
+  });
+  if(el.getAttribute('role')==='button'){
+   el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();renderModal(el.dataset.modal);}
+   });
+  }
  });
-});
+
+ closeBtn?.addEventListener('click',closeModal);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
+
+ const portraitQuotes={
+  plohish:[
+   '<b>Антон Плохиш:</b> «Военная тайна? За 5 литров Pražačka — легко!»',
+   '<b>Антон Плохиш:</b> «Пиджак, красные плавки и белые тапки — это стиль.»',
+   '<b>Антон Плохиш:</b> «Короче, там заебись!»'
+  ],
+  burzhuins:[
+   '<b>Главный Буржуин:</b> «Буржуинский привет!»',
+   '<b>Совет Буржуинов:</b> «Сигара горит, топорик наготове — несите тайну.»'
+  ],
+  squad:[
+   '<b>Кибальчиш:</b> «Тайну не сдам!» · <b>Плохиш:</b> «Уже сдал, вот кег!»',
+   '<b>Вся банда:</b> «Большая баня. Большая сказка.»'
+  ]
+ };
+ const pIdx={plohish:0,burzhuins:0,squad:0};
+ document.querySelectorAll('img[data-toast]').forEach(img=>{
+  img.addEventListener('click',()=>{
+   const k=img.dataset.toast,list=portraitQuotes[k];
+   if(!list||!toast)return;
+   toast.innerHTML=list[pIdx[k]%list.length];
+   pIdx[k]++;
+   toast.classList.add('show');
+   clearTimeout(toastTimer);
+   toastTimer=setTimeout(()=>toast.classList.remove('show'),3200);
+  });
+ });
+})();
 </script>
 </body>
 </html>
